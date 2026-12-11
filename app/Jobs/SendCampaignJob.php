@@ -1370,7 +1370,7 @@ class SendCampaignJob implements ShouldQueue
         |--------------------------------------------------------------------------
         */
 
-        if ($campaign->campaign_footer == 1) {
+        /*if ($campaign->campaign_footer == 1) {
 
             $footer .= '
             <tr>
@@ -1457,7 +1457,7 @@ class SendCampaignJob implements ShouldQueue
             |--------------------------------------------------------------------------
             */
 
-            $footer .= '
+           /* $footer .= '
             
             <tr>
                 <td
@@ -1504,7 +1504,7 @@ class SendCampaignJob implements ShouldQueue
 
             </tr>
             ';
-        }
+        }*/
 
         $footer .= '</table>';
 
@@ -1659,7 +1659,7 @@ class SendCampaignJob implements ShouldQueue
         |--------------------------------------------------------------------------
         */
 
-        if ($campaign->campaign_footer == 1) {
+        /*if ($campaign->campaign_footer == 1) {
 
             $footer .= '
             <tr>
@@ -1774,7 +1774,7 @@ class SendCampaignJob implements ShouldQueue
             |--------------------------------------------------------------------------
             */
 
-            $footer .= '
+           /* $footer .= '
             
             <tr>
                 <td
@@ -1856,7 +1856,7 @@ class SendCampaignJob implements ShouldQueue
 
             </tr>
             ';
-        }
+        }*/
 
         $footer .= '</table>';
 
