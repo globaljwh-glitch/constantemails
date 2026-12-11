@@ -231,7 +231,7 @@
                 <a href="#advance-form-menu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
                         <i class="flaticon-computer-5"></i>
-                        <span>Advance Form Queries</span>
+                        <span>Contact Reach Queries</span>
                     </div>
                     <div>
                         <i class="flaticon-right-arrow"></i>
