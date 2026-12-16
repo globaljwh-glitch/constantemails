@@ -130,6 +130,19 @@ class SendCampaignJob implements ShouldQueue
                             $campaign->message
                         );
 
+
+                        $html = str_ireplace(
+                            [
+                                '%5Bcampaignid%5D',
+                                '%7B%7Bcampaignid%7D%7D',
+                            ],
+                            [
+                                '[campaignid]',
+                                '{{campaignid}}',
+                            ],
+                            $html
+                        );
+
                         /*
                         * 2. Replace campaign variables
                         */
@@ -138,17 +151,6 @@ class SendCampaignJob implements ShouldQueue
                             $replacements
                         );
 
-                        Log::info('Campaign HTML after variable replacement', [
-                            'campaign_id' => $campaign->id,
-                            'campaign_placeholder_exists' => str_contains($campaign->message, '[campaignid]'),
-                            'campaign_id_value' => $campaign->id,
-                            'remaining_placeholder' => str_contains($html, '[campaignid]'),
-                            'campaign_url_found' => preg_match(
-                                '/https:\/\/constantreach\.com\/\?camp_id=[^"\s]*/',
-                                $html,
-                                $matches
-                            ) ? $matches[0] : null,
-                        ]);
 
 
                         /*
