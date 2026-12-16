@@ -77,14 +77,14 @@ class SendCampaignJob implements ShouldQueue
 
                     try {
 
-                        // Log::info('Campaign email content debug', [
-                        //     'campaign_id'     => $campaign->id,
-                        //     'message_length'  => strlen($campaign->message ?? ''),
-                        //     'message'         => $campaign->message,
-                        //     'email_subject'   => $campaign->email_subject,
-                        //     'recipient_email' => $contact->contact_email,
-                        //     'recipient_name'  => $contact->contact_first_name,
-                        // ]);
+                        Log::info('Campaign email content debug', [
+                            'campaign_id'     => $campaign->id,
+                            'message_length'  => strlen($campaign->message ?? ''),
+                            'message'         => $campaign->message,
+                            'email_subject'   => $campaign->email_subject,
+                            'recipient_email' => $contact->contact_email,
+                            'recipient_name'  => $contact->contact_first_name,
+                        ]);
 
                         /*
                          * Replace template variables
@@ -137,6 +137,18 @@ class SendCampaignJob implements ShouldQueue
                             $html,
                             $replacements
                         );
+
+                        Log::info('Campaign HTML after variable replacement', [
+                            'campaign_id' => $campaign->id,
+                            'campaign_placeholder_exists' => str_contains($campaign->message, '[campaignid]'),
+                            'campaign_id_value' => $campaign->id,
+                            'remaining_placeholder' => str_contains($html, '[campaignid]'),
+                            'campaign_url_found' => preg_match(
+                                '/https:\/\/constantreach\.com\/\?camp_id=[^"\s]*/',
+                                $html,
+                                $matches
+                            ) ? $matches[0] : null,
+                        ]);
 
 
                         /*
