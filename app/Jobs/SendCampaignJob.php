@@ -108,6 +108,8 @@ class SendCampaignJob implements ShouldQueue
                             '[area_interest]' => $contact->area_interest ?? '',
 
                             '[phone]' => $contact->contact_phone ?? '',
+
+                            '[campaign_id]' => $campaign->id,
                         ];
 
 
@@ -1332,25 +1334,27 @@ class SendCampaignJob implements ShouldQueue
         */
 
         $footer = '';
+// $footer .= '
+            
+//             <table style="width:680px; margin:0px auto;" cellpadding="0" cellspacing="0" width="680" align="center">
+//                 <tr>
+//                     <td align="center" style="text-align:center; font-size:12px !important; padding:25px 20px 25px 20px !important; line-height:17px; mso-line-height-rule:exactly; margin:0px !important;">
+//                         <table align="center" width="250px" style="margin:0px auto; width:250px;" cellpadding="0" cellspacing="0">
+//                             <tr>
+//                                 <td bgcolor="#a3be02" style="text-align:center; font-size:14px !important; padding:12px 15px 12px 15px !important; line-height:17px; color:#ffffff; mso-line-height-rule:exactly; margin:0 !important;">
+//                                     <a style="color:#ffffff; font-size:18px !important; text-decoration: none;" href="https://constantreach.com/?camp_id=' . $campaign->id . '">Contact Us</a>
+//                                 </td>
+//                             </tr>
+//                         </table>
+//                     </td>
+//                 </tr>
+//             </table>';
 
         //$campaignId = Crypt::encryptString($campaign->id);
         //$camp_id = '?camp_id=' . urlencode($campaignId);
 
         $footer .= '
             
-            <table style="width:680px; margin:0px auto;" cellpadding="0" cellspacing="0" width="680" align="center">
-                <tr>
-                    <td align="center" style="text-align:center; font-size:12px !important; padding:25px 20px 25px 20px !important; line-height:17px; mso-line-height-rule:exactly; margin:0px !important;">
-                        <table align="center" width="250px" style="margin:0px auto; width:250px;" cellpadding="0" cellspacing="0">
-                            <tr>
-                                <td bgcolor="#a3be02" style="text-align:center; font-size:14px !important; padding:12px 15px 12px 15px !important; line-height:17px; color:#ffffff; mso-line-height-rule:exactly; margin:0 !important;">
-                                    <a style="color:#ffffff; font-size:18px !important; text-decoration: none;" href="https://constantreach.com/?camp_id=' . $campaign->id . '">Contact Us</a>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
 
             <table width="100%"
                 border="0"
@@ -1625,9 +1629,7 @@ class SendCampaignJob implements ShouldQueue
         //$campaignId = Crypt::encryptString($campaign->id);
         //$camp_id = '?camp_id=' . urlencode($campaignId);
 
-        $footer .= '
-            
-            <table style="width:680px; margin:0px auto;" cellpadding="0" cellspacing="0" width="680" align="center">
+        /*$footer .= '<table style="width:680px; margin:0px auto;" cellpadding="0" cellspacing="0" width="680" align="center">
                 <tr>
                     <td align="center" style="text-align:center; font-size:12px !important; padding:25px 20px 25px 20px !important; line-height:17px; mso-line-height-rule:exactly; margin:0px !important;">
                         <table align="center" width="250px" style="margin:0px auto; width:250px;" cellpadding="0" cellspacing="0">
@@ -1639,7 +1641,17 @@ class SendCampaignJob implements ShouldQueue
                         </table>
                     </td>
                 </tr>
-            </table>
+            </table>';*/
+
+        $footer .= '
+            <img
+                src="' . e($trackingUrl) . '"
+                width="1"
+                height="1"
+                style="display:block;border:0;"
+                alt=""
+            >
+            
 
             <table width="100%"
                 border="0"
