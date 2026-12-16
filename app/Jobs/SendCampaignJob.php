@@ -133,13 +133,12 @@ class SendCampaignJob implements ShouldQueue
 
                         $html = str_ireplace(
                             [
-                                '%5Bcampaignid%5D',
                                 '%7B%7Bcampaignid%7D%7D',
+                                '%257B%257Bcampaignid%257D%257D',
+                                '%5Bcampaignid%5D',
+                                '%255Bcampaignid%255D',
                             ],
-                            [
-                                '[campaignid]',
-                                '{{campaignid}}',
-                            ],
+                            (string) $campaign->id,
                             $html
                         );
 
