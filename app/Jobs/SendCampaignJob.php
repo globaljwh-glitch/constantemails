@@ -109,7 +109,7 @@ class SendCampaignJob implements ShouldQueue
 
                             '[phone]' => $contact->contact_phone ?? '',
 
-                            '[campaign_id]' => $campaign->id,
+                            '[campaignid]' => $campaign->id,
                         ];
 
 
