@@ -116,8 +116,13 @@ Remember, this will not be displayed in your email. This is the name with which 
                         <strong>Note:</strong> You can use the following tags to insert dynamic values
                         into your email content:
                         <strong class="text-danger">
-                            [name], [first_name], [last_name], [company], [email], [phone], [address]
+                            [name], [first_name], [last_name], [company], [email], [phone], [address], campaign_id_code
                         </strong>
+                        <p>
+                            <strong>Campaign ID Example:</strong><br>
+                            Use <code>https://constantreach.com/?camp_id=campaign_id_code</code>
+                            to automatically insert the current campaign ID.
+                        </p>
                     </p>
                         <textarea
                             id="editor"
