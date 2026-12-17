@@ -109,7 +109,7 @@ class SendCampaignJob implements ShouldQueue
 
                             '[phone]' => $contact->contact_phone ?? '',
 
-                            '{{campaignid}}' => $campaign->id,
+                            'campaign_id_code' => $campaign->id,
                         ];
 
 
@@ -132,11 +132,7 @@ class SendCampaignJob implements ShouldQueue
 
                         $html = str_ireplace(
                             [
-                                '{{campaignid}}',
-                                '%7B%7Bcampaignid%7D%7D',
-                                '%257B%257Bcampaignid%257D%257D',
-                                '[campaignid]',
-                                '%5Bcampaignid%5D',
+                                'campaign_id_code'
                             ],
                             (string) $campaign->id,
                             $html
