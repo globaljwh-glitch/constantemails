@@ -233,7 +233,7 @@ class ContactEnquiryController extends Controller
         $bccEmails = [
             'gurpalsingh@jwhglobal.com',
             'binjalpatel@globalchemicalscorp.com',
-            'jw_hsu@globalchemicalscorp.com'
+            'frankrusso@genspecmaterials.com'
         ];
         // Add BCC recipients
         foreach ($bccEmails as $bccEmail) {
